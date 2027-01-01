@@ -1,4 +1,4 @@
-name: Build and Deploy WEBM to GitHub Pages
+name: Compile TypeScript
 
 on:
   push:
@@ -6,13 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  contents: write
 
 jobs:
   build:
@@ -32,24 +26,10 @@ jobs:
       - name: Compile TypeScript
         run: npm run build
 
-      - name: Prepare site folder
+      - name: Commit compiled JS
         run: |
-          mkdir -p _site/dist
-          cp index.html styles.css _site/
-          cp dist/main.js _site/dist/
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "_site"
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add -f dist/main.js
+          git diff --staged --quiet || git commit -m "Auto-build: compile TypeScript"
+          git push
