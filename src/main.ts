@@ -1,6 +1,5 @@
 // =====================================================
-//  WEBM — Browser Edition (по скринам Minecraft)
-//  Загрузка → Главное меню с панорамой
+//  WEBM — Browser Edition (TypeScript)
 // =====================================================
 
 const SPLASHES: readonly string[] = [
@@ -27,9 +26,15 @@ const LOADING_STEPS: readonly string[] = [
   "Почти готово...",
 ];
 
-// =========================================================
-//  Процедурная панорама блочного ландшафта (Canvas 2D)
-// =========================================================
+interface BlockItem {
+  x: number;
+  y: number;
+  z: number;
+  depth: number;
+  h: number;
+  size: number;
+}
+
 class PanoramaRenderer {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
@@ -37,8 +42,6 @@ class PanoramaRenderer {
   private height = 0;
   private startTime = performance.now();
   private rafId = 0;
-
-  // Простая карта высот для холмов
   private readonly cols = 34;
   private readonly rows = 24;
   private readonly heights: number[][] = [];
@@ -55,11 +58,9 @@ class PanoramaRenderer {
   }
 
   private generateHeightmap(): void {
-    // Псевдослучайный ландшафт с плавными холмами
     for (let z = 0; z < this.rows; z++) {
       const row: number[] = [];
       for (let x = 0; x < this.cols; x++) {
-        // Холмы по краям выше, долина/река посередине
         const dx = (x - this.cols / 2) / 6;
         const dz = (z - this.rows / 2) / 6;
         const edgeHill = Math.pow(Math.abs(dx), 1.7) * 2.2 + Math.pow(Math.abs(dz), 1.5) * 1.2;
@@ -93,7 +94,6 @@ class PanoramaRenderer {
     const w = this.width;
     const h = this.height;
 
-    // 1. Небо (градиент)
     const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.75);
     skyGrad.addColorStop(0, "#6ea3ff");
     skyGrad.addColorStop(0.65, "#a9ccff");
@@ -101,7 +101,6 @@ class PanoramaRenderer {
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // 2. Блочное солнце
     const sunX = w * 0.72 + Math.sin(t * 0.15) * 20;
     const sunY = h * 0.2;
     ctx.fillStyle = "rgba(255, 255, 210, 0.35)";
@@ -109,7 +108,6 @@ class PanoramaRenderer {
     ctx.fillStyle = "#ffffe0";
     ctx.fillRect(sunX - 28, sunY - 28, 56, 56);
 
-    // 3. Блочные облака (медленно плывут)
     ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
     const cloudOffset = (t * 8) % (w + 300);
     for (let i = 0; i < 6; i++) {
@@ -120,11 +118,8 @@ class PanoramaRenderer {
       ctx.fillRect(cx + 46, cy - 26, 48, 14);
     }
 
-    // 4. Панорамирование камеры (медленное вращение по горизонтали)
     const yaw = Math.sin(t * 0.18) * 2.2;
-
-    // Сбор блоков для отрисовки сзади наперёд
-    const blocks: Array<{ x: number; y: number; z: number; depth: number; h: number }> = [];
+    const blocks: BlockItem[] = [];
     const scale = Math.max(w, h) / 26;
 
     for (let z = 0; z < this.rows; z++) {
@@ -148,45 +143,36 @@ class PanoramaRenderer {
           z: depth,
           depth,
           h: hVal,
+          size: blockSize,
         });
-        // сохраняем размер в замыкании через свойство
-        (blocks[blocks.length - 1] as unknown as { size: number }).size = blockSize;
       }
     }
 
     blocks.sort((a, b) => b.depth - a.depth);
 
-    // 5. Отрисовка блочного рельефа (трава + земля)
     for (const b of blocks) {
-      const size = (b as unknown as { size: number }).size;
+      const size = b.size;
       if (size < 2) continue;
       const sx = b.x;
       const sy = b.y;
 
-      // Земляная часть (коричневая)
       ctx.fillStyle = "#8b5a2b";
       ctx.fillRect(sx - size / 2, sy, size, size * 1.15);
 
-      // Тень на земле
       ctx.fillStyle = "#6e4420";
       ctx.fillRect(sx - size / 2, sy + size * 0.8, size, size * 0.35);
 
-      // Травяная верхушка (ярко-зелёная)
       ctx.fillStyle = "#6cb83f";
       ctx.fillRect(sx - size / 2, sy - size * 0.28, size, size * 0.34);
 
-      // Блик на траве
       ctx.fillStyle = "#83d152";
       ctx.fillRect(sx - size / 2, sy - size * 0.28, size, size * 0.12);
 
-      // Изредка рисуем деревья на высоких блоках
       if (b.h >= 3 && ((Math.floor(sx) + Math.floor(sy)) % 7 === 0) && size > 8) {
         const tw = size * 0.25;
         const th = size * 0.9;
-        // Ствол
         ctx.fillStyle = "#5a3a1e";
         ctx.fillRect(sx - tw / 2, sy - th, tw, th);
-        // Листва
         ctx.fillStyle = "#3d8b2f";
         ctx.fillRect(sx - size * 0.55, sy - th - size * 0.45, size * 1.1, size * 0.5);
         ctx.fillStyle = "#4da33c";
@@ -194,7 +180,6 @@ class PanoramaRenderer {
       }
     }
 
-    // 6. Лёгкое затемнение снизу для читаемости кнопок
     const botGrad = ctx.createLinearGradient(0, h * 0.45, 0, h);
     botGrad.addColorStop(0, "rgba(0,0,0,0)");
     botGrad.addColorStop(1, "rgba(0,0,0,0.45)");
@@ -203,16 +188,17 @@ class PanoramaRenderer {
   }
 }
 
-// =========================================================
-//  Мини-синтезатор звуков (клик/наведение как в Minecraft)
-// =========================================================
 class SoundFX {
   private ctx: AudioContext | null = null;
 
   private ensure(): AudioContext | null {
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (AudioCtx) this.ctx = new AudioCtx();
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (AudioCtx) {
+        this.ctx = new AudioCtx();
+      }
     }
     if (this.ctx && this.ctx.state === "suspended") {
       void this.ctx.resume();
@@ -252,9 +238,6 @@ class SoundFX {
   }
 }
 
-// =========================================================
-//  Загрузка и переход к меню
-// =========================================================
 function runLoadingScreen(onComplete: () => void): void {
   const fillEl = document.getElementById("progress-fill");
   const statusEl = document.getElementById("loading-status");
@@ -267,7 +250,6 @@ function runLoadingScreen(onComplete: () => void): void {
 
   let progress = 0;
   const interval = window.setInterval(() => {
-    // Плавное увеличение с небольшими рывками (как в реальной загрузке)
     progress += Math.random() * 7 + 2;
     if (progress > 100) progress = 100;
 
@@ -289,9 +271,6 @@ function runLoadingScreen(onComplete: () => void): void {
   }, 120);
 }
 
-// =========================================================
-//  Модалка-заглушка
-// =========================================================
 function showModal(title: string, text: string): void {
   const overlay = document.getElementById("modal-overlay");
   const titleEl = document.getElementById("modal-title");
@@ -307,28 +286,22 @@ function closeModal(): void {
   document.getElementById("modal-overlay")?.classList.add("hidden");
 }
 
-// =========================================================
-//  Инициализация меню
-// =========================================================
 function initMainMenu(): void {
   const menu = document.getElementById("main-menu");
   if (!menu) return;
   menu.classList.remove("hidden");
 
-  // Случайный сплэш
   const splashEl = document.getElementById("splash");
   if (splashEl) {
     splashEl.textContent = SPLASHES[Math.floor(Math.random() * SPLASHES.length)];
   }
 
-  // Запуск панорамы
   const canvas = document.getElementById("panorama-canvas") as HTMLCanvasElement | null;
   if (canvas) {
     const pano = new PanoramaRenderer(canvas);
     pano.start();
   }
 
-  // Звуки
   const sfx = new SoundFX();
   const allButtons = document.querySelectorAll<HTMLButtonElement>(".mc-btn");
 
@@ -342,33 +315,20 @@ function initMainMenu(): void {
     });
   });
 
-  // Обработчики кнопок
   document.getElementById("btn-singleplayer")?.addEventListener("click", () => {
-    showModal(
-      "Одиночная игра",
-      "Следующий шаг: экран выбора мира и генерация чанков. Пока это демо-заглушка."
-    );
+    showModal("Одиночная игра", "Следующий шаг: экран выбора мира и генерация чанков.");
   });
 
   document.getElementById("btn-multiplayer")?.addEventListener("click", () => {
-    showModal(
-      "Сетевая игра",
-      "Мультиплеер появится позже (WebSocket + авторитетный сервер)."
-    );
+    showModal("Сетевая игра", "Мультиплеер появится позже.");
   });
 
   document.getElementById("btn-realms")?.addEventListener("click", () => {
-    showModal(
-      "WEBM Realms",
-      "Облачные миры WEBM Realms в разработке!"
-    );
+    showModal("WEBM Realms", "Облачные миры WEBM Realms в разработке!");
   });
 
   document.getElementById("btn-options")?.addEventListener("click", () => {
-    showModal(
-      "Настройки",
-      "Здесь будут: дальность прорисовки, чувствительность мыши, громкость и графика."
-    );
+    showModal("Настройки", "Здесь будут: дальность прорисовки, чувствительность мыши, громкость.");
   });
 
   document.getElementById("btn-lang")?.addEventListener("click", () => {
@@ -391,9 +351,6 @@ function initMainMenu(): void {
   });
 }
 
-// =========================================================
-//  Точка входа
-// =========================================================
 window.addEventListener("DOMContentLoaded", () => {
   console.log("[WEBM] Запуск WEBM Browser Edition 0.1.0-alpha");
   runLoadingScreen(() => {
