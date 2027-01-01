@@ -107,25 +107,6 @@
     </div>
   </div>
 
-  <!-- Компилятор TypeScript прямо в браузере (без файлов .js в репо) -->
-  <script src="https://cdn.jsdelivr.net/npm/typescript@5.4.5/lib/typescript.min.js"></script>
-  <script>
-    fetch('src/main.ts')
-      .then(function (res) { return res.text(); })
-      .then(function (tsCode) {
-        var jsCode = ts.transpileModule(tsCode, {
-          compilerOptions: {
-            target: ts.ScriptTarget.ES2020,
-            module: ts.ModuleKind.None
-          }
-        }).outputText;
-        var s = document.createElement('script');
-        s.textContent = jsCode;
-        document.body.appendChild(s);
-      })
-      .catch(function (err) {
-        console.error('Ошибка загрузки TypeScript:', err);
-      });
-  </script>
+  <script src="dist/main.js"></script>
 </body>
 </html>
