@@ -8,7 +8,7 @@
 </head>
 <body>
 
-  <!-- ================= ЭКРАН ЗАГРУЗКИ (по 1-му скрину) ================= -->
+  <!-- ЭКРАН ЗАГРУЗКИ -->
   <div class="loading-screen" id="loading-screen">
     <div class="loading-center">
       <div class="studio-logo">
@@ -25,24 +25,20 @@
     </div>
   </div>
 
-  <!-- ================= ГЛАВНОЕ МЕНЮ (по 2-му скрину) ================= -->
+  <!-- ГЛАВНОЕ МЕНЮ -->
   <div class="main-menu hidden" id="main-menu">
-    <!-- Панорама с блочным ландшафтом -->
     <canvas id="panorama-canvas"></canvas>
     <div class="menu-vignette"></div>
 
-    <!-- Логотип и сплэш -->
     <div class="logo-area">
       <div class="mc-logo-wrap">
         <svg class="mc-logo" viewBox="0 0 520 130" xmlns="http://www.w3.org/2000/svg" aria-label="WEBM">
-          <!-- Задняя тёмная экструзия (3D-объём) -->
           <g transform="translate(8, 8)" fill="#1b261e">
             <text x="260" y="98" text-anchor="middle" class="logo-svg-text">WEBM</text>
           </g>
           <g transform="translate(6, 6)" fill="#2a3a2e">
             <text x="260" y="98" text-anchor="middle" class="logo-svg-text">WEBM</text>
           </g>
-          <!-- Основная светлая грань -->
           <text x="260" y="98" text-anchor="middle" fill="#e8f0e8" stroke="#1b261e" stroke-width="5" class="logo-svg-text">WEBM</text>
           <text x="260" y="98" text-anchor="middle" fill="#ffffff" class="logo-svg-text">WEBM</text>
         </svg>
@@ -55,7 +51,6 @@
       </div>
     </div>
 
-    <!-- Кнопки -->
     <div class="menu-buttons">
       <button class="mc-btn full" id="btn-singleplayer">Одиночная игра</button>
       <button class="mc-btn full" id="btn-multiplayer">Сетевая игра</button>
@@ -69,7 +64,6 @@
 
       <div class="bottom-row">
         <button class="mc-btn square" id="btn-lang" title="Язык">
-          <!-- Иконка глобуса (пиксельная) -->
           <svg viewBox="0 0 16 16" class="px-icon">
             <rect x="4" y="1" width="8" height="1" fill="#fff"/>
             <rect x="2" y="2" width="2" height="2" fill="#fff"/>
@@ -88,7 +82,6 @@
         <button class="mc-btn flex" id="btn-quit">Выйти</button>
 
         <button class="mc-btn square" id="btn-access" title="Специальные возможности">
-          <!-- Иконка человечка (пиксельная) -->
           <svg viewBox="0 0 16 16" class="px-icon">
             <rect x="6" y="2" width="4" height="4" fill="#fff"/>
             <rect x="4" y="6" width="8" height="4" fill="#fff"/>
@@ -99,14 +92,13 @@
       </div>
     </div>
 
-    <!-- Футер -->
     <div class="menu-footer">
       <span class="footer-left">WEBM 0.1.0/snapshot</span>
       <span class="footer-right">© WEBM Studio. Не для распространения!</span>
     </div>
   </div>
 
-  <!-- Модальное окно для заглушек -->
+  <!-- МОДАЛКА -->
   <div class="modal-overlay hidden" id="modal-overlay">
     <div class="modal-box">
       <h2 id="modal-title">Заголовок</h2>
@@ -115,6 +107,7 @@
     </div>
   </div>
 
-  <script type="module" src="dist/main.js"></script>
+  <!-- ВАЖНО: без type="module", чтобы работало везде -->
+  <script src="dist/main.js"></script>
 </body>
 </html>
