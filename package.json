@@ -1,0 +1,14 @@
+{
+  "name": "minecraft-browser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
