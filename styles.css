@@ -22,14 +22,11 @@ html, body {
   pointer-events: none;
 }
 
-/* =========================================================
-   ЭКРАН ЗАГРУЗКИ (стиль 1-го скрина: красный фон + WEBM STUDIOS)
-   ========================================================= */
+/* ЭКРАН ЗАГРУЗКИ */
 .loading-screen {
   position: fixed;
   inset: 0;
   background-color: #df1b1b;
-  /* Пиксельная сетка/шум как на текстуре */
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
@@ -103,9 +100,7 @@ html, body {
   letter-spacing: 1px;
 }
 
-/* =========================================================
-   ГЛАВНОЕ МЕНЮ (стиль 2-го скрина)
-   ========================================================= */
+/* ГЛАВНОЕ МЕНЮ */
 .main-menu {
   position: fixed;
   inset: 0;
@@ -133,7 +128,6 @@ html, body {
   pointer-events: none;
 }
 
-/* --- Логотип --- */
 .logo-area {
   position: relative;
   z-index: 2;
@@ -180,7 +174,6 @@ html, body {
     -2px 2px 0 #1b261e;
 }
 
-/* --- Жёлтый сплэш --- */
 .splash {
   position: absolute;
   right: -60px;
@@ -200,7 +193,6 @@ html, body {
   50%      { transform: rotate(-18deg) scale(1.10); }
 }
 
-/* --- Кнопки --- */
 .menu-buttons {
   position: relative;
   z-index: 2;
@@ -240,19 +232,9 @@ html, body {
   transition: background-color 0.04s linear;
 }
 
-.mc-btn.full {
-  width: 100%;
-}
-
-.mc-btn.flex {
-  flex: 1;
-}
-
-.mc-btn.square {
-  width: 46px;
-  flex: 0 0 46px;
-  padding: 0;
-}
+.mc-btn.full { width: 100%; }
+.mc-btn.flex { flex: 1; }
+.mc-btn.square { width: 46px; flex: 0 0 46px; padding: 0; }
 
 .mc-btn:hover:not(:disabled) {
   background-color: #7f8ec2;
@@ -281,7 +263,6 @@ html, body {
   cursor: not-allowed;
 }
 
-/* Иконки внутри кнопок */
 .px-icon {
   width: 18px;
   height: 18px;
@@ -313,7 +294,6 @@ html, body {
   display: inline-block;
 }
 
-/* --- Футер --- */
 .menu-footer {
   position: relative;
   z-index: 2;
@@ -326,7 +306,6 @@ html, body {
   text-shadow: 2px 2px 0 #1a1a1a;
 }
 
-/* --- Модальное окно --- */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -351,18 +330,9 @@ html, body {
   text-align: center;
 }
 
-.modal-box h2 {
-  font-size: 14px;
-  color: #ffff80;
-}
+.modal-box h2 { font-size: 14px; color: #ffff80; }
+.modal-box p { font-size: 10px; line-height: 1.6; color: #ddd; }
 
-.modal-box p {
-  font-size: 10px;
-  line-height: 1.6;
-  color: #ddd;
-}
-
-/* --- Адаптив --- */
 @media (max-width: 700px) {
   .studio-main { font-size: 44px; }
   .logo-svg-text { font-size: 64px; }
