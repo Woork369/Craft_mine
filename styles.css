@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  image-rendering: pixelated;
+  background: #000;
+}
+
+.hidden {
+  display: none !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   ЭКРАН ЗАГРУЗКИ (стиль 1-го скрина: красный фон + WEBM STUDIOS)
+   ========================================================= */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background-color: #df1b1b;
+  /* Пиксельная сетка/шум как на текстуре */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 8px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  transition: opacity 0.6s ease;
+}
+
+.loading-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.studio-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.studio-main {
+  font-size: 72px;
+  color: #ffffff;
+  letter-spacing: 6px;
+  line-height: 1;
+  text-shadow: 4px 4px 0 #7a0b0b;
+}
+
+.studio-sub {
+  font-size: 16px;
+  color: #ffffff;
+  letter-spacing: 10px;
+  text-shadow: 2px 2px 0 #7a0b0b;
+}
+
+.loading-bottom {
+  width: 100%;
+  padding-bottom: 10vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-bar {
+  width: 520px;
+  max-width: 75vw;
+  height: 14px;
+  border: 2px solid #ffffff;
+  background: rgba(0, 0, 0, 0.15);
+  padding: 2px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #ffffff;
+  transition: width 0.15s linear;
+}
+
+.loading-status {
+  color: #ffffff;
+  font-size: 10px;
+  text-shadow: 2px 2px 0 #7a0b0b;
+  letter-spacing: 1px;
+}
+
+/* =========================================================
+   ГЛАВНОЕ МЕНЮ (стиль 2-го скрина)
+   ========================================================= */
+.main-menu {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+#panorama-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.menu-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at center, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.45) 100%);
+  pointer-events: none;
+}
+
+/* --- Логотип --- */
+.logo-area {
+  position: relative;
+  z-index: 2;
+  margin-top: 5vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.mc-logo-wrap {
+  position: relative;
+  width: 560px;
+  max-width: 85vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mc-logo {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.45));
+}
+
+.logo-svg-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 76px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo-subtitle-wrap {
+  margin-top: -10px;
+}
+
+.logo-subtitle {
+  font-size: 16px;
+  color: #dcdcdc;
+  letter-spacing: 5px;
+  text-shadow:
+    2px 2px 0 #1b261e,
+    -2px -2px 0 #1b261e,
+    2px -2px 0 #1b261e,
+    -2px 2px 0 #1b261e;
+}
+
+/* --- Жёлтый сплэш --- */
+.splash {
+  position: absolute;
+  right: -60px;
+  top: 84px;
+  color: #ffff00;
+  font-size: 15px;
+  text-shadow: 2px 2px 0 #3f3f00;
+  transform: rotate(-18deg);
+  animation: splashPulse 1s ease-in-out infinite;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+@keyframes splashPulse {
+  0%, 100% { transform: rotate(-18deg) scale(1); }
+  50%      { transform: rotate(-18deg) scale(1.10); }
+}
+
+/* --- Кнопки --- */
+.menu-buttons {
+  position: relative;
+  z-index: 2;
+  width: 420px;
+  max-width: 86vw;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: auto;
+  margin-top: 2vh;
+}
+
+.bottom-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.mc-btn {
+  height: 46px;
+  background-color: #727272;
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  border: 2px solid #000000;
+  box-shadow:
+    inset 2px 2px 0 0 #a8a8a8,
+    inset -2px -2px 0 0 #525252;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 #3c3c3c;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background-color 0.04s linear;
+}
+
+.mc-btn.full {
+  width: 100%;
+}
+
+.mc-btn.flex {
+  flex: 1;
+}
+
+.mc-btn.square {
+  width: 46px;
+  flex: 0 0 46px;
+  padding: 0;
+}
+
+.mc-btn:hover:not(:disabled) {
+  background-color: #7f8ec2;
+  box-shadow:
+    inset 2px 2px 0 0 #b7c3eb,
+    inset -2px -2px 0 0 #556294;
+  border-color: #ffffff;
+  color: #ffffa0;
+}
+
+.mc-btn:active:not(:disabled) {
+  background-color: #5c699c;
+  box-shadow:
+    inset 2px 2px 0 0 #46517a,
+    inset -2px -2px 0 0 #7f8ec2;
+}
+
+.mc-btn:disabled {
+  color: #a0a0a0;
+  background-color: #4a4a4a;
+  border-color: #1a1a1a;
+  text-shadow: 2px 2px 0 #262626;
+  box-shadow:
+    inset 2px 2px 0 0 #5c5c5c,
+    inset -2px -2px 0 0 #383838;
+  cursor: not-allowed;
+}
+
+/* Иконки внутри кнопок */
+.px-icon {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+}
+
+.realms-icons {
+  position: absolute;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pixel-diamond {
+  width: 8px;
+  height: 8px;
+  background: #4be04b;
+  border: 1px solid #1b5e1b;
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.pixel-news {
+  width: 14px;
+  height: 12px;
+  border: 2px solid #ffffff;
+  background: #444;
+  display: inline-block;
+}
+
+/* --- Футер --- */
+.menu-footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+  font-size: 9px;
+  text-shadow: 2px 2px 0 #1a1a1a;
+}
+
+/* --- Модальное окно --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  width: 420px;
+  max-width: 85vw;
+  background: #3a3a3a;
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 #666, inset -2px -2px 0 #222;
+  padding: 24px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: center;
+}
+
+.modal-box h2 {
+  font-size: 14px;
+  color: #ffff80;
+}
+
+.modal-box p {
+  font-size: 10px;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+/* --- Адаптив --- */
+@media (max-width: 700px) {
+  .studio-main { font-size: 44px; }
+  .logo-svg-text { font-size: 64px; }
+  .logo-subtitle { font-size: 11px; letter-spacing: 3px; }
+  .splash { right: -20px; top: 55px; font-size: 11px; }
+  .mc-btn { font-size: 9px; height: 42px; }
+  .mc-btn.square { width: 42px; flex: 0 0 42px; }
+  .menu-footer { font-size: 7px; }
+}
