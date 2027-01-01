@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEBM — Browser Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= ЭКРАН ЗАГРУЗКИ (по 1-му скрину) ================= -->
+  <div class="loading-screen" id="loading-screen">
+    <div class="loading-center">
+      <div class="studio-logo">
+        <span class="studio-main">WEBM</span>
+        <span class="studio-sub">STUDIOS</span>
+      </div>
+    </div>
+
+    <div class="loading-bottom">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="loading-status" id="loading-status">Загрузка ресурсов...</div>
+    </div>
+  </div>
+
+  <!-- ================= ГЛАВНОЕ МЕНЮ (по 2-му скрину) ================= -->
+  <div class="main-menu hidden" id="main-menu">
+    <!-- Панорама с блочным ландшафтом -->
+    <canvas id="panorama-canvas"></canvas>
+    <div class="menu-vignette"></div>
+
+    <!-- Логотип и сплэш -->
+    <div class="logo-area">
+      <div class="mc-logo-wrap">
+        <svg class="mc-logo" viewBox="0 0 520 130" xmlns="http://www.w3.org/2000/svg" aria-label="WEBM">
+          <!-- Задняя тёмная экструзия (3D-объём) -->
+          <g transform="translate(8, 8)" fill="#1b261e">
+            <text x="260" y="98" text-anchor="middle" class="logo-svg-text">WEBM</text>
+          </g>
+          <g transform="translate(6, 6)" fill="#2a3a2e">
+            <text x="260" y="98" text-anchor="middle" class="logo-svg-text">WEBM</text>
+          </g>
+          <!-- Основная светлая грань -->
+          <text x="260" y="98" text-anchor="middle" fill="#e8f0e8" stroke="#1b261e" stroke-width="5" class="logo-svg-text">WEBM</text>
+          <text x="260" y="98" text-anchor="middle" fill="#ffffff" class="logo-svg-text">WEBM</text>
+        </svg>
+
+        <div class="logo-subtitle-wrap">
+          <span class="logo-subtitle">BROWSER EDITION</span>
+        </div>
+
+        <span class="splash" id="splash">Made in TypeScript!</span>
+      </div>
+    </div>
+
+    <!-- Кнопки -->
+    <div class="menu-buttons">
+      <button class="mc-btn full" id="btn-singleplayer">Одиночная игра</button>
+      <button class="mc-btn full" id="btn-multiplayer">Сетевая игра</button>
+      <button class="mc-btn full realms" id="btn-realms">
+        <span>WEBM Realms</span>
+        <span class="realms-icons">
+          <span class="pixel-diamond"></span>
+          <span class="pixel-news"></span>
+        </span>
+      </button>
+
+      <div class="bottom-row">
+        <button class="mc-btn square" id="btn-lang" title="Язык">
+          <!-- Иконка глобуса (пиксельная) -->
+          <svg viewBox="0 0 16 16" class="px-icon">
+            <rect x="4" y="1" width="8" height="1" fill="#fff"/>
+            <rect x="2" y="2" width="2" height="2" fill="#fff"/>
+            <rect x="12" y="2" width="2" height="2" fill="#fff"/>
+            <rect x="1" y="4" width="1" height="8" fill="#fff"/>
+            <rect x="14" y="4" width="1" height="8" fill="#fff"/>
+            <rect x="2" y="12" width="2" height="2" fill="#fff"/>
+            <rect x="12" y="12" width="2" height="2" fill="#fff"/>
+            <rect x="4" y="14" width="8" height="1" fill="#fff"/>
+            <rect x="7" y="2" width="2" height="12" fill="#4a9eff"/>
+            <rect x="3" y="7" width="10" height="2" fill="#4a9eff"/>
+          </svg>
+        </button>
+
+        <button class="mc-btn flex" id="btn-options">Настройки...</button>
+        <button class="mc-btn flex" id="btn-quit">Выйти</button>
+
+        <button class="mc-btn square" id="btn-access" title="Специальные возможности">
+          <!-- Иконка человечка (пиксельная) -->
+          <svg viewBox="0 0 16 16" class="px-icon">
+            <rect x="6" y="2" width="4" height="4" fill="#fff"/>
+            <rect x="4" y="6" width="8" height="4" fill="#fff"/>
+            <rect x="4" y="10" width="3" height="4" fill="#fff"/>
+            <rect x="9" y="10" width="3" height="4" fill="#fff"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Футер -->
+    <div class="menu-footer">
+      <span class="footer-left">WEBM 0.1.0/snapshot</span>
+      <span class="footer-right">© WEBM Studio. Не для распространения!</span>
+    </div>
+  </div>
+
+  <!-- Модальное окно для заглушек -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal-box">
+      <h2 id="modal-title">Заголовок</h2>
+      <p id="modal-text">Текст сообщения</p>
+      <button class="mc-btn full" id="modal-close">Закрыть</button>
+    </div>
+  </div>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
